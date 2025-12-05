@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Sila 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: radial-gradient(circle at top, #ffeef5 0, #f8f2ff 45%, #f2fbff 100%);
+      color: #3b2a3e;
+    }
+
+    .card {
+      width: min(380px, 92vw);
+      padding: 24px 20px 28px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .title {
+      font-size: 1.1rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      opacity: 0.85;
+    }
+
+    .flower-wrapper {
+      margin: 8px auto 12px;
+      height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .flower {
+      position: relative;
+      width: 120px;
+      height: 160px;
+      transition: transform 0.5s ease;
+    }
+
+    /* stem */
+    .stem {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 8px;
+      height: 95px;
+      margin-left: -4px;
+      background: linear-gradient(#6ca471, #436745);
+      border-radius: 999px;
+    }
+
+    /* leaves */
+    .leaf {
+      position: absolute;
+      width: 55px;
+      height: 26px;
+      background: linear-gradient(135deg, #88c692, #5a8e63);
+      border-radius: 50px 0 50px 0;
+      top: 62%;
+      transform-origin: center;
+    }
+
+    .leaf.left {
+      left: 10%;
+      transform: rotate(-30deg);
+    }
+
+    .leaf.right {
+      right: 10%;
+      transform: scaleX(-1) rotate(-30deg);
+    }
+
+    /* center */
+    .center {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      width: 36px;
+      height: 36px;
+      margin-left: -18px;
+      background: radial-gradient(circle at 30% 30%, #ffe6a5, #f0b55b);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(240, 181, 91, 0.6);
+      z-index: 2;
+    }
+
+    /* petals */
+    .petal {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      background: radial-gradient(circle at 20% 20%, #ffffff, #f5f0ff);
+      border-radius: 60px 60px 10px 10px;
+      top: 10px;
+      left: 50%;
+      margin-left: -30px;
+      transform-origin: 50% 70%;
+      box-shadow: 0 2px 6px rgba(80, 59, 120, 0.15);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      opacity: 0.92;
+    }
+
+    .petal.p1 { transform: translateY(28px) rotate(0deg) scale(0.2); }
+    .petal.p2 { transform: translateY(28px) rotate(60deg) scale(0.2); }
+    .petal.p3 { transform: translateY(28px) rotate(120deg) scale(0.2); }
+    .petal.p4 { transform: translateY(28px) rotate(180deg) scale(0.2); }
+    .petal.p5 { transform: translateY(28px) rotate(240deg) scale(0.2); }
+    .petal.p6 { transform: translateY(28px) rotate(300deg) scale(0.2); }
+
+    .hint {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .message {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.6s ease;
+      padding: 0 4px;
+      white-space: pre-line;
+    }
+
+    .signature {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.6s ease 0.1s;
+    }
+
+    /* BLOOM STATE */
+    .bloomed .flower {
+      transform: translateY(-4px);
+    }
+
+    .bloomed .petal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .bloomed .message {
+      max-height: 220px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bloomed .signature {
+      opacity: 0.85;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      font-size: 0.7rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="title">FOR YOU, SILA</div>
+    <div class="subtitle">Tap the flower once. 🌸</div>
+
+    <div class="flower-wrapper" id="flowerWrapper" aria-label="Tap to bloom">
+      <div class="flower">
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+        <div class="center"></div>
+
+        <!-- petals -->
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div classal="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+      </div>
+    </div>
+
+    <div class="hint">if it opens, you’re special to someone.</div>
+
+    <div class="message" id="message">
+      Dear Sila,  
+      I don’t always say things perfectly, but my heart is simple:
+      I care about you, I respect your strength, and I never wanted you to feel alone.
+      Even on heavy days, I still choose to stay and grow with you.
+      Thank you for being here, even when it’s not easy.
+    </div>
+
+    <div class="signature">— from the boy who’s still learning, but not leaving 💌</div>
+
+    <div class="footer-note">tap again to close</div>
+  </div>
+
+  <script>
+    const card = document.getElementById("card");
+    const flowerWrapper = document.getElementById("flowerWrapper");
+
+    flowerWrapper.addEventListener("click", () => {
+      card.classList.toggle("bloomed");
+    });
+  </script>
+</body>
+</html>
